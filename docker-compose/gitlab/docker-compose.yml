@@ -31,6 +31,7 @@ services:
       - ./data:/var/opt/gitlab
       - /etc/localtime:/etc/localtime:ro
     network_mode: bridge
+    shm_size: '256m' # docker default is 64m which is too little for the puma webserver
 
   gitlab-runner:
     image: gitlab/gitlab-runner:alpine
